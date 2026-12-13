@@ -8,8 +8,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "juego")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "tipo_juego", discriminatorType = DiscriminatorType.STRING, length = 20)
+@Inheritance(strategy = InheritanceType.JOINED)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,8 +21,12 @@ public abstract class Juego {
   @Column(nullable = false)
   private String nombre;
 
-  @Column(name = "nombre_stand", nullable = false)
-  private String nombreStand;
+  // stand del Servicio II (otra base): se guarda el id sin FK
+  @Column(name = "stand_id", nullable = false)
+  private Long standId;
+
+  @Column(name = "stand_nombre", nullable = false)
+  private String standNombre;
 
   @Column(name = "color_hex", length = 7)
   private String colorHex;

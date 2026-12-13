@@ -22,8 +22,12 @@ public class Terminal {
   @Column(nullable = false, unique = true, length = 50)
   private String codigo;
 
-  @Column(nullable = false)
-  private String stand;
+  // stand del Servicio II (otra base): se guarda el id sin FK
+  @Column(name = "stand_id", nullable = false)
+  private Long standId;
+
+  @Column(name = "stand_nombre", nullable = false)
+  private String standNombre;
 
   @Column(name = "ultima_sincronizacion")
   private LocalDateTime ultimaSincronizacion;
