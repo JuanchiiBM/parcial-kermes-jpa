@@ -20,7 +20,7 @@ mvn spring-boot:run       # Hibernate crea las tablas y termina
 
 - **Partida duplicada:** `codigo_local` tiene una restricción UNIQUE. Si la terminal reenvía la misma partida, trae el mismo UUID y la base rechaza el segundo insert.
 - **Herencia de Juego:** JOINED. Juego tiene los campos comunes y cada subclase tiene su tabla (`juego_arcade`, `juego_preguntas`) con solo sus campos. La PK de cada subtabla es `juego_id`, que también es FK a `juego.id` (`@PrimaryKeyJoinColumn`), así que un juego tiene como mucho una fila en cada subtabla y no quedan columnas nulas que no le corresponden. Para leer un juego completo hay que hacer un join, y es el costo que acepto a cambio de que cada tabla tenga solo lo suyo.
-- **JugadorRef:** es embebido (`+@Embeddable`). Es una referencia al visitante del Servicio I, que está en otra base, así que no puede ser una FK.
+- **JugadorRef:** es embebido (`@Embeddable`). Es una referencia al visitante del Servicio I, que está en otra base, así que no puede ser una FK.
 - **ReglaPuntaje:** no es entidad. Es una estrategia sin estado, se guarda como texto en `juego.regla` con un `AttributeConverter` y al leer se vuelve a armar el objeto.
 - **EstadoSincronizacion:** `@Enumerated(EnumType.STRING)`, para que reordenar el enum no rompa los datos.
 - **Logros:** `@ManyToMany` con tabla intermedia `partida_logro`, con UNIQUE (partida_id, logro_id).
