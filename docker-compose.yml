@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: kermes-postgres
+    environment:
+      POSTGRES_DB: kermes
+      POSTGRES_USER: kermes
+      POSTGRES_PASSWORD: kermes
+    # 5499 para no chocar con el Postgres de DonaTrack (5432)
+    ports:
+      - "5499:5432"
